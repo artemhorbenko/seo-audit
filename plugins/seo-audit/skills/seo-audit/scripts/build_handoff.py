@@ -21,7 +21,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from validate_audit import validate, ice, ranked_ids, resolve_dep  # noqa: E402
+from validate_audit import validate, normalize, ice, ranked_ids, resolve_dep  # noqa: E402
 
 
 def plural_uk(n, one, few, many):
@@ -317,6 +317,7 @@ def main():
     if err and not a.force:
         print(f"Not built: {len(err)} error(s). Fix them or pass --force.")
         return 1
+    audit = normalize(audit, lambda _m: None)  # --force: drop mistyped parts instead of crashing
     if not a.out:
         a.out = os.path.join(os.path.dirname(os.path.abspath(a.audit)), "handoff.md")
     md = render_md(audit)

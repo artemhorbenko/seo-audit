@@ -107,6 +107,58 @@ OBJ_OF_OBJ = ("detail", "plans", "glossary")
 OBJ = ("text", "stage", "handoff")
 
 
+def normalize_handoff(h, E):
+    """Type-check the nested handoff fields (schema: context = object of strings,
+    period = string, constraints/measurement = lists of strings, decisions = list of
+    {id, q, default?}). Bad parts are errors and are dropped, so a --force build
+    never crashes on them."""
+    h = dict(h)
+    ctx = h.get("context")
+    if ctx is not None:
+        if not isinstance(ctx, dict):
+            E("handoff.context must be an object of key: string facts")
+            h["context"] = {}
+        else:
+            for k, v in list(ctx.items()):
+                if not isinstance(v, str):
+                    E(f"handoff.context[\"{k}\"] must be a string, not {type(v).__name__}")
+            h["context"] = {k: v for k, v in ctx.items() if isinstance(v, str)}
+    if h.get("period") is not None and not isinstance(h["period"], str):
+        E("handoff.period must be a string")
+        h["period"] = None
+    for f in ("constraints", "measurement"):
+        v = h.get(f)
+        if v is None:
+            continue
+        if not isinstance(v, list):
+            E(f"handoff.{f} must be a list of strings")
+            h[f] = []
+            continue
+        for j, x in enumerate(v):
+            if not isinstance(x, str):
+                E(f"handoff.{f}[{j}] must be a string, not {type(x).__name__}")
+        h[f] = [x for x in v if isinstance(x, str)]
+    v = h.get("decisions")
+    if v is not None:
+        if not isinstance(v, list):
+            E("handoff.decisions must be a list of {id, q, default}")
+            h["decisions"] = []
+        else:
+            fixed = []
+            for j, x in enumerate(v):
+                if not isinstance(x, dict):
+                    E(f"handoff.decisions[{j}] must be an object {{id, q, default}}, not {type(x).__name__}")
+                    continue
+                for f in ("id", "q"):
+                    if not isinstance(x.get(f), str) or not x[f].strip():
+                        E(f"handoff.decisions[{j}].{f} must be a non-empty string")
+                if x.get("default") is not None and not isinstance(x["default"], str):
+                    E(f"handoff.decisions[{j}].default must be a string")
+                fixed.append({k: x[k] for k in ("id", "q", "default") if isinstance(x.get(k), str)})
+            h["decisions"] = fixed
+    return h
+
+
 def normalize(a, E):
     """Shallow copy of a with every container type-checked.
 
@@ -149,6 +201,8 @@ def normalize(a, E):
         if v is not None and not isinstance(v, dict):
             E(f"{k} must be an object")
             a[k] = {} if k != "stage" else None
+    if isinstance(a.get("handoff"), dict):
+        a["handoff"] = normalize_handoff(a["handoff"], E)
     det = {}
     for k, d in (a.get("detail") or {}).items():
         d = dict(d)
@@ -404,10 +458,14 @@ def validate(a):
     kpis = a.get("kpis") or []
     if not kpis:
         E("kpis is empty: the header needs at least one KPI (check_report.py fails on an empty KPI row)")
+    if len(kpis) > 4:
+        E(f"kpis has {len(kpis)} items: the header holds at most 4 (schema maxItems)")
     for i, k in enumerate(kpis):
         v = str(k.get("v", ""))
         if not v.strip():
             E(f"kpis[{i}].v is missing")
+        if not isinstance(k.get("l"), str) or not k["l"].strip():
+            E(f"kpis[{i}].l (the label) must be a non-empty string")
         if not TOKENS.search(v) and re.search(r"\d", v):
             src_check(f"kpis[{i}] '{k.get('v')}'", k.get("src"))
 

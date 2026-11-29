@@ -6,6 +6,8 @@ Living state of the work. Update at the end of every session. Public repo: no re
 
 ## Done recently
 
+- Review round 2 (local): validator type-checks nested `handoff` fields (context, period, constraints, measurement, decisions) and `build_handoff.py --force` renders on normalized data instead of crashing; every KPI needs a non-empty string label `l`, at most 4 KPIs (schema maxItems). Regression cases in `tests/test_broken_inputs.py`.
+- Review round 2 (local): build_report embeds every `<` as `\u003c` (a `<!--` in audit text no longer blanks the page).
 - 1.2.0 (core v2 + skill items from two private test runs: a pre-switch migration and a multilingual B2B WordPress site): launch-readiness mode with a URL parity attachment; one output name set (report.html, handoff.md, tasks.json); prev / decisions / attachments / next_audit / ops key; shared core scripts (site_facts, claims, diff_audit) and the validator hook; AI crawler facts and dated search rules verified on vendor pages 2026-11-29; snippet language, language URL scheme, security leftovers, brand regex across scripts; GSC API, GA4 hostName, keyed PSI/CrUX or local Lighthouse, SerpApi snapshot; copy as {t, d, why}; amber contrast and glyph marks; plugin README/LICENSE; plugin eval cases and name-clash trigger prompts; launch example. All three examples validate, build (report, handoff, tasks, claims) and pass check_report; broken input fails; `claude plugin validate --strict` passes on the plugin and the root.
 
 - 1.1.0: hands-off brief for AI agents (`build_handoff.py` → `audit.handoff.md` + optional JSON): context, constraints, human decisions, ICE-sorted tasks with exact targets, acceptance criteria, dependencies, rollback; alternatives and pre-mortem for the top 3.

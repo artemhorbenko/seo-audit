@@ -50,6 +50,15 @@ CASES = {
     "kpis missing": (mut(kpis=...), "kpis"),
     "no leaks or funnel": (mut(leaks=..., funnel=...), "leaks"),
     "not an object": ([1, 2], "object"),
+    "handoff.context a list": (mut(handoff={"context": ["bad"]}), "handoff.context"),
+    "handoff.context value not str": (mut(handoff={"context": {"cms": 3}}), "handoff.context"),
+    "handoff.constraints not strings": (mut(handoff={"constraints": [{"x": 1}]}), "handoff.constraints[0]"),
+    "handoff.measurement a string": (mut(handoff={"measurement": "x"}), "handoff.measurement"),
+    "handoff.decisions not objects": (mut(handoff={"decisions": ["x"]}), "handoff.decisions[0]"),
+    "handoff.decisions missing q": (mut(handoff={"decisions": [{"id": "D1"}]}), "handoff.decisions[0].q"),
+    "kpi label missing": (mut(kpis=[{**BASE["kpis"][0], "l": ""}]), "kpis[0].l"),
+    "kpi label not a string": (mut(kpis=[{**BASE["kpis"][0], "l": 5}]), "kpis[0].l"),
+    "kpis over 4": (mut(kpis=[BASE["kpis"][0]] * 5), "at most 4"),
 }
 
 fails = 0
@@ -75,6 +84,35 @@ page = build(mut(lang='en"><script>alert(1)</script>'), TEMPLATE)
 if 'lang="en\"><script>' in page or "alert(1)</script>" in page or '<html lang="en">' not in page:
     print("FAIL build_report puts an unsafe lang into <html lang>")
     fails += 1
+
+# "<!--" or "</script>" in any text must keep the embedded JSON valid (JSON.parse) and inert.
+import re  # noqa: E402
+odd = mut(title="Fix <!-- this --> and </script><script>alert(1)</script>")
+page = build(odd, TEMPLATE)
+blk = re.search(r'<script type="application/json" id="audit">\n?(.*?)\n?</script>', page, re.S)
+try:
+    ok = json.loads(blk.group(1))["title"] == odd["title"] and "<!--" not in blk.group(1) and "</" not in blk.group(1)
+except (ValueError, AttributeError):
+    ok = False
+if not ok:
+    print("FAIL a '<!--' or '</script>' in audit text breaks the embedded JSON")
+    fails += 1
+
+# build_handoff --force on a mistyped handoff must render, not crash.
+import subprocess, tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    src = pathlib.Path(td) / "audit.json"
+    src.write_text(json.dumps(mut(handoff={"context": ["bad"], "constraints": [1], "decisions": ["x"]})), encoding="utf-8")
+    r = subprocess.run([sys.executable, str(S / "scripts/build_handoff.py"), str(src), str(pathlib.Path(td) / "h.md")],
+                       capture_output=True, text=True)
+    if r.returncode == 0 or "Traceback" in r.stderr:
+        print(f"FAIL build_handoff should refuse a mistyped handoff cleanly: rc={r.returncode} {r.stderr[-200:]}")
+        fails += 1
+    r = subprocess.run([sys.executable, str(S / "scripts/build_handoff.py"), str(src), str(pathlib.Path(td) / "h.md"), "--force"],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or "Traceback" in r.stderr:
+        print(f"FAIL build_handoff --force crashed on a mistyped handoff: {r.stderr[-300:]}")
+        fails += 1
 
 print("OK" if not fails else f"{fails} failure(s)")
 sys.exit(1 if fails else 0)
