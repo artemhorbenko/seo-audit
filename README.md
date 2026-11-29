@@ -28,6 +28,9 @@ Plus a **search maturity stage** (crawlable, indexed, ranking, clicked, converti
 
 ## What you get
 
+- **Launch readiness before a switch.** When a new host is about to replace the live site, the report opens with a ready / not ready verdict and the blockers, backed by a URL-by-URL parity table of both hosts (`url-parity.csv`, attached).
+- **Since the last audit.** Give it the previous `audit.json` and every earlier finding gets a status: fixed, partial, still open, new, decided by the owner.
+
 - **The biggest leak first.** The headline names it with its number, for example "the migration sent 464 old product URLs to the home page".
 - **Leaks vs target**: CTR by position band (non-brand), indexed vs known pages, one-to-one redirects, organic sessions with a conversion. A missing source shows as "no data", never as a guess.
 - **Technical checklist** with ok / worth fixing / critical / no data marks: redirects, hreflang, canonicals, sitemap, robots.txt, AI crawlers, Core Web Vitals (field or lab, labelled), structured data, analytics events, bot protection.
@@ -45,14 +48,14 @@ Plus a **search maturity stage** (crawlable, indexed, ranking, clicked, converti
 
 | | Report for people | Hands-off brief for agents |
 |---|---|---|
-| File | `report.html` (published as a page) | `audit.handoff.md` (+ optional `audit.handoff.json`) |
+| File | `report.html` (published as a page) | `handoff.md` + `tasks.json` (same task list for trackers) |
 | Made for | owners, marketers, managers | Claude Code, Cursor, a CMS agent, or a developer |
 | Looks like | annual-report design, charts, icons, tooltips | plain Markdown, no design |
 | Contains | the biggest leak, leaks vs target, checklist, lens radar, matrix, ranked plan | site context, constraints, decisions for a human, tasks `SEO-01`... sorted by ICE with exact targets (URL, now, expected), steps, **acceptance criteria an agent can verify**, dependencies, owner, risk, rollback |
 
 Example brief for the fictional demo store: [docs/example.handoff.md](docs/example.handoff.md).
 
-Both are built from one `audit.json` (`build_report.py`, `build_handoff.py`), so they never disagree. Hand the brief to your coding agent: *"Implement SEO-01 to SEO-03 from audit.handoff.md and report which acceptance criteria pass."*
+Both are built from one `audit.json` (`build_report.py`, `build_handoff.py`), so they never disagree. Hand the brief to your coding agent: *"Implement SEO-01 to SEO-03 from handoff.md and report which acceptance criteria pass."*
 
 ## How it works
 
@@ -93,10 +96,11 @@ The skill works with just a URL, but Search Console is what makes it sharp. Conn
 
 | Data | Options |
 |---|---|
-| Search Console | The GSC web UI via Claude in Chrome (your sign-in), a GSC MCP server, Ahrefs' GSC tools, or screenshots |
-| GA4 | Google's official GA4 MCP server, the GA4 UI via a browser, or screenshots |
-| Speed | PageSpeed Insights (API or pagespeed.web.dev), CrUX |
-| Backlinks, SERP, volumes | Ahrefs, DataForSEO, SerpApi, Semrush (optional) |
+| Search Console | The read-only Search Console API with your token, the GSC web UI via Claude in Chrome (your sign-in), a GSC MCP server, Ahrefs' GSC tools, or screenshots |
+| GA4 | Google's official GA4 MCP server, the GA4 UI via a browser, or screenshots (sessions by host name catch tracking lost on one host) |
+| Speed | Search Console Core Web Vitals, CrUX / PageSpeed Insights with `CRUX_API_KEY` / `PSI_API_KEY`, or local Lighthouse (labelled lab) |
+| Backlinks, SERP, volumes | Ahrefs, DataForSEO, SerpApi (`SERPAPI_KEY`, dated snapshot), Semrush (optional) |
+| The site from a shell | `site_facts.py`: page facts, sitemap crawl at 1 request/s, user-agent wall check |
 | The site | Any browser tool; a CMS connector for the same site |
 
 ## Build and check a report yourself
@@ -105,7 +109,7 @@ The skill works with just a URL, but Search Console is what makes it sharp. Conn
 S=plugins/seo-audit/skills/seo-audit
 python $S/scripts/validate_audit.py audit.json          # data and rules, standard library only
 python $S/scripts/build_report.py audit.json report.html
-python $S/scripts/build_handoff.py audit.json audit.handoff.md --json audit.handoff.json
+python $S/scripts/build_handoff.py audit.json handoff.md --json tasks.json
 pip install playwright && playwright install chromium
 python $S/scripts/check_report.py report.html --out ./report-check
 ```
@@ -134,14 +138,25 @@ plugins/seo-audit/
     assets/report-template.html        the report page; renders from one JSON block
     assets/example-audit.json          full example, Ukrainian (fictional "Brightwell")
     assets/example-audit.en.json       the same example in English
+    assets/example-audit.launch.en.json  launch-readiness example (before a platform switch)
     scripts/validate_audit.py          data and rule check
     scripts/build_report.py            audit.json -> report.html
-    scripts/build_handoff.py           audit.json -> audit.handoff.md / .json
+    scripts/build_handoff.py           audit.json -> handoff.md / tasks.json
     scripts/check_report.py            headless render check
+    scripts/site_facts.py              page facts, polite sitemap crawl, user-agent wall check (shared core)
+    scripts/claims.py                  fact-check checklist of every number (shared core)
+    scripts/diff_audit.py              compare with a previous audit.json (shared core)
+  hooks/                               validates audit.json after every write (never blocks)
+  evals/                               claude plugin eval cases
 evals/                                 test scenarios, trigger prompts, results log
 docs/                                  screenshots
 seo-audit-skill.zip                    the skill packaged for upload to the Claude app
 ```
+
+## Works well with
+
+- [claude-seo](https://github.com/AgriciDaniel/claude-seo) commands for what this skill does not build: `/seo schema`, `/seo hreflang`, `/seo sitemap` (generation), `/seo local` and `/seo maps`, `/seo agentic`, `/seo drift baseline` after fixes ship. Note that claude-seo also has a skill named `seo-audit` (a scored checklist); ask for "the report and handoff.md" or name this plugin to get this one.
+- `ce-doc-review` to review `handoff.md` as a plan before an agent runs it; skill-creator to tune the description and run the trigger evals.
 
 ## Roadmap
 

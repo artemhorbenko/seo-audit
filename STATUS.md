@@ -2,9 +2,11 @@
 
 Living state of the work. Update at the end of every session. Public repo: no real site names, client data or private links here.
 
-**Version:** 1.1.0 (2026-11-24)
+**Version:** 1.2.0 (2026-11-29, committed locally, not pushed)
 
 ## Done recently
+
+- 1.2.0 (core v2 + skill items from two private test runs: a pre-switch migration and a multilingual B2B WordPress site): launch-readiness mode with a URL parity attachment; one output name set (report.html, handoff.md, tasks.json); prev / decisions / attachments / next_audit / ops key; shared core scripts (site_facts, claims, diff_audit) and the validator hook; AI crawler facts and dated search rules verified on vendor pages 2026-11-29; snippet language, language URL scheme, security leftovers, brand regex across scripts; GSC API, GA4 hostName, keyed PSI/CrUX or local Lighthouse, SerpApi snapshot; copy as {t, d, why}; amber contrast and glyph marks; plugin README/LICENSE; plugin eval cases and name-clash trigger prompts; launch example. All three examples validate, build (report, handoff, tasks, claims) and pass check_report; broken input fails; `claude plugin validate --strict` passes on the plugin and the root.
 
 - 1.1.0: hands-off brief for AI agents (`build_handoff.py` → `audit.handoff.md` + optional JSON): context, constraints, human decisions, ICE-sorted tasks with exact targets, acceptance criteria, dependencies, rollback; alternatives and pre-mortem for the top 3.
 - 1.0.0: 11 SEO lenses, search maturity stage, report template adapted from product-lens-audit (leaks vs target, technical checklist), validator that requires a source for every number, render check, fictional demo (uk + en).
@@ -17,12 +19,13 @@ Living state of the work. Update at the end of every session. Public repo: no re
 
 ## Next
 
-1. Maintainer: create git tags v1.0.0 and v1.1.0 and a GitHub Release (the session cannot push tags).
-2. Apply the production-domain rule in SKILL.md and `references/data-sources.md`: ask which host is production, keep other hosts out of findings unless confirmed live.
-3. Test in Claude Code desktop and in the Claude app (upload the ZIP); run trigger evals from `evals/trigger-evals.json` with the skill-creator skill.
-4. Add a check script for agents that runs the brief's `curl` acceptance criteria and marks them passed or failed (see ROADMAP.md).
-5. Test on an e-commerce site and a site with several languages and markets.
-6. Rerun the two test audits about 4 weeks after fixes, comparing against their saved `audit.json`.
+1. Maintainer: review and push 1.2.0; create tags v1.0.0, v1.1.0, v1.2.0 and a GitHub Release.
+2. Run `claude plugin eval plugins/seo-audit --allow-tools Write Edit Bash --runs 1` and the trigger evals (incl. the claude-seo name clash) with skill-creator; log results in `evals/results.md`.
+3. Test in Claude Code desktop and in the Claude app (upload the ZIP); rerun a real pre-switch audit in launch-readiness mode.
+4. Not done in 1.2.0 (see ROADMAP): CrUX history and LCP subparts when an API key exists; optional `serpType` schema field for the page-type check; a Ukrainian launch example; Playwright lab-speed fallback script; an explicit `top3` override; parallel lens agents for big sites.
+5. Add a check script for agents that runs the brief's `curl` acceptance criteria and marks them passed or failed (see ROADMAP.md).
+6. Test on an e-commerce site and a site with several languages and markets.
+7. Rerun the two test audits about 4 weeks after fixes, comparing against their saved `audit.json`.
 
 ## Open questions
 

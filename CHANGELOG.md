@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 - 2026-11-29
+
+- **Launch-readiness mode.** Before a domain, platform or language-URL switch the skill judges the candidate host against the live one: a URL-by-URL parity crawl of both hosts (`url-parity.csv`, listed as an attachment), a ready / not ready verdict strip under the headline with the blockers, and the same verdict as the first section of the brief. New example `assets/example-audit.launch.en.json`.
+- **Three output files with one name set:** `report.html`, `handoff.md`, `tasks.json` (a task list shape shared by the audit family). Old names still work when passed explicitly.
+- **Since the last audit.** Optional `prev` (every earlier finding as fixed / partial / open / new / na / decided), `decisions` (owner decisions, never re-proposed), `attachments`, `next_audit`, stable `ops[].key`; `scripts/diff_audit.py` compares two runs.
+- **New scripts:** `site_facts.py` (page facts incl. language signal, polite resumable sitemap crawl that stops on 429/captcha, user-agent wall check for Googlebot and AI search bots), `claims.py` (fact-check checklist; unresolved claims cannot stay in the top 3).
+- **Validator hook:** the plugin validates `audit.json` after every write or edit; it never blocks.
+- **Correct, dated search rules:** AI crawler facts per user agent (OAI-SearchBot vs GPTBot, Claude-SearchBot vs ClaudeBot, Google-Extended does not affect Search or AI Overviews), checked against the vendors' pages; no FAQPage or HowTo recommendations (FAQ rich results gone since 2026-05-07); INP, never FID; check confirmed Google updates before blaming a deploy. The validator warns on retired advice.
+- **New checks:** snippet language vs page language, language URL scheme changes, language switch and hreflang targets, raw shortcodes, security leftovers visible from outside, SERP page-type mismatch, brand regex across Latin and Cyrillic spellings.
+- **Data sources:** read-only Search Console API, GA4 sessions by host name, `PSI_API_KEY` / `CRUX_API_KEY` or local Lighthouse (lab), SerpApi as a dated snapshot; sources take `id`, `url`, `date`, `period`, `via`. Credential-like URLs fail validation; stale sources and long notes warn.
+- **Snippet copy as `{t, d, why}`** rendered as a small table; `watch` leading indicator per task; `depends` accepts task ids (`SEO-02`).
+- **Report:** darker light-mode amber with glyphs or words on every status mark (readable without colour), wrapping source rows with period and method, percent rule (2 decimals under 1%, 1 under 10%), KPI words in the body font, Ukrainian plurals, glossary aliases. `check_report.py` names the widest element on sideways scroll. `validate_audit.py --top3`, ICE-tie warning at rank 3.
+- Plugin README and LICENSE, `claude plugin eval` cases, trigger prompts for the name clash with claude-seo's `seo-audit` skill.
+
 ## 1.1.0 - 2026-11-24
 
 - **Hands-off brief for AI agents.** New `scripts/build_handoff.py` turns the same `audit.json` into `audit.handoff.md` (and `--json audit.handoff.json`): how to use, site context, constraints, decisions for a human, task table, tasks `SEO-01`... sorted by ICE with evidence, exact targets (URL, now, expected), steps, acceptance criteria, metric, threshold, effort, risk, rollback; measurement and open gaps. English and Ukrainian labels.

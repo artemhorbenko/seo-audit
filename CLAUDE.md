@@ -40,19 +40,25 @@ ROADMAP.md
 S=plugins/seo-audit/skills/seo-audit
 python $S/scripts/validate_audit.py audit.json
 python $S/scripts/build_report.py audit.json report.html
-python $S/scripts/build_handoff.py audit.json audit.handoff.md --json audit.handoff.json
-python $S/scripts/check_report.py report.html --out ./report-check   # needs playwright + Chromium
+python $S/scripts/validate_audit.py --top3 audit.json
+python $S/scripts/build_handoff.py audit.json handoff.md --json tasks.json
+python $S/scripts/claims.py audit.json --out claims.md
+python $S/scripts/check_report.py report.html --out ./report-check   # needs playwright + Chromium (a venv)
 ```
 
-Before committing a template or script change, run all four on both `assets/example-audit.json` and `assets/example-audit.en.json`, check that a deliberately broken input fails, and regenerate `docs/example.handoff.md` from the English example. For screenshots in the real typeface without access to Google Fonts, install Sofia Sans and Sofia Sans Condensed locally.
+Before committing a template or script change, run them on every `assets/example-audit*.json`, check that a deliberately broken input fails, and regenerate `docs/example.handoff.md` from the English example. For screenshots in the real typeface without access to Google Fonts, install Sofia Sans and Sofia Sans Condensed locally.
 
 ## Release
 
 1. Bump the version in `.claude-plugin/marketplace.json` and `plugins/seo-audit/.claude-plugin/plugin.json`.
 2. Add a section to `CHANGELOG.md` (user-facing changes only).
 3. Rebuild the ZIP: `cd plugins/seo-audit/skills && rm -f ../../../seo-audit-skill.zip && zip -qr ../../../seo-audit-skill.zip seo-audit -x '*/__pycache__/*'`
-4. `claude plugin validate .`
+4. `claude plugin validate --strict .` and `claude plugin validate --strict plugins/seo-audit`
 5. Commit, push; tags and GitHub releases are created by the maintainer.
+
+## Shared core
+
+`site_facts.py`, `claims.py`, `diff_audit.py` and `hooks/` are copied unchanged from the family's shared core (README-core.md in the maintainer's core folder). Never edit them here only; change the core, run its tests, copy to all six repos.
 
 ## Related repos
 

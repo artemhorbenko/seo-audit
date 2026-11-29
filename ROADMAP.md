@@ -41,5 +41,12 @@ Implementation notes:
 
 ## Planned
 
+- Field Core Web Vitals trend (CrUX history) and LCP subparts when `CRUX_API_KEY` is set, so a brief can name a subpart target.
+- Optional `serpType {query, ours, consensus, share}` field for the SERP page-type check, rendered in the clusters lens.
+- Lab speed fallback without Lighthouse (Playwright + PerformanceObserver, labelled lab).
+- An explicit `top3` override when the author wants a lower-ICE item in "Next 3 actions"; fail (not warn) when a top-3 task has no acceptance criteria.
+- Ukrainian launch-readiness example; screenshot of the verdict strip in the README.
+- Deep mode for large sites: one subagent per lens group writing partial results early.
+
 - Hands-off brief for [product-lens-audit](https://github.com/artemhorbenko/product-lens-audit).
 - Optional check script for agents: run the brief's `curl` acceptance criteria automatically and mark them passed or failed.

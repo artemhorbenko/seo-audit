@@ -10,7 +10,7 @@
       "name": "seo-audit",
       "source": "./plugins/seo-audit",
       "description": "Audit indexing, technical SEO, migrations, clusters, content, internal links, CTR and snippets, structured data, AI search, backlinks and brand demand from Search Console, GA4 and PageSpeed; get a render-checked HTML report for people and a hands-off Markdown brief for AI agents.",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }
