@@ -27,11 +27,11 @@ Headings state their point ("The Russian home page redirects to the Ukrainian on
 
 The full shape is in `audit.schema.json`; `scripts/validate_audit.py` checks it plus the skill's rules. The parts that are easy to get wrong:
 
-- `lang` (`uk` or `en`) picks the interface labels from the template's `UI` dictionary. For another language, add an entry with the same keys.
-- `text`: `label`, `headline`, `lead`, `funnelNote` (under the leaks: period, source, "targets are suggested benchmarks"), a heading `…H` and intro `…P` per section (`lenses`, `checks`, `journey`, `matrix`, `ops`, `next`, `plan`, `data`), `how` (list), `footer`. Tokens `{health}`, `{qw}`, `{n}`, `{conf}` are filled in; `[[words]]` turn red. All text is escaped. A missing or empty key removes that element.
-- `kpis`: up to 4 `{v, l, hot?, src?}`. A literal number needs `src` = the id or name of an entry in `sources` that is not `no`. Words in a value ("1,846 of 2,310") render in the body font; in Ukrainian prefer `/` over "з" (it reads as 3 in the display font).
-- `leaks`: `[{l, v, b, t, sub?, src}]`. The row label shows "v / b"; the big number is v/b in %; the bar fills toward the target. Numbers need `src`. `sub` must be a subset of `b` in the same unit (queries with queries, pages with pages), or leave it out.
-- `funnel` is still supported (`[{l, n, hot?, note?, sub?}]`, first item is the base) for a step funnel such as impressions -> clicks -> engaged sessions -> leads. Use one of `leaks` or `funnel`, not both.
+- `lang` (`uk` or `en`, anything else is a validator error) picks the interface labels from the template's `UI` dictionary. For another language, add an entry with the same keys there, an `L` entry in `build_handoff.py` and the code to `LANGS` in `validate_audit.py`.
+- `text`: `label`, `headline`, `lead`, `funnelNote` (under the leaks: period, source, "targets are suggested benchmarks"), a heading `…H` and intro `…P` per section (`lenses`, `checks`, `journey`, `matrix`, `ops`, `next`, `plan`, `data`), `how` (list), `footer`. Tokens `{health}`, `{qw}`, `{n}`, `{conf}` are filled in; `[[words]]` turn red. All text is escaped. A missing or empty key removes that element; the validator warns when a section heading (`headline`, `lead`, `…H`) is missing.
+- `kpis` (required, 1-4): `{v, l, hot?, src?}`. A literal number needs `src` = the id or name of an entry in `sources` that is not `no`. Words in a value ("1,846 of 2,310") render in the body font; in Ukrainian prefer `/` over "з" (it reads as 3 in the display font).
+- `leaks`: `[{l, v, b, t, sub?, src}]`, at least one row. The row label shows "v / b"; the big number is v/b in %; the bar fills toward the target. Numbers need `src`. `sub` must be a subset of `b` in the same unit (queries with queries, pages with pages), or leave it out.
+- `funnel` is still supported (`[{l, n, hot?, note?, sub?}]`, first item is the base) for a step funnel such as impressions -> clicks -> engaged sessions -> leads. Exactly one of `leaks` or `funnel` is required (the header picture); with no data, use rows with `v: null`.
 - `stage`: `{cur, note}`; `cur` 0 Crawlable … 4 Converting.
 - `checks`: `[{t, st: "ok"|"warn"|"bad"|"nd", v?, note?, src?}]`. A `v` with a number needs `src`; `nd` has no `v`.
 - `lenses`: 11 items `{k, n?, i, g, s}`; `i` and `g` from `lenses.md`.

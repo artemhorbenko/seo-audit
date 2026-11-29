@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from validate_audit import validate  # noqa: E402
 
+LANG_TAG = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$")
 BLOCK = re.compile(r'(<script type="application/json" id="audit">\n?)(.*?)(\n?</script>)', re.S)
 
 
@@ -27,10 +28,13 @@ def build(audit, template):
     if not BLOCK.search(template):
         raise ValueError("the template has no <script type=\"application/json\" id=\"audit\"> block")
     page = BLOCK.sub(lambda m: m.group(1) + blob + m.group(3), template, count=1)
-    lang = audit.get("lang", "en")
-    page = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', page, count=1)
+    lang = audit.get("lang")
+    # Allowlist a language tag: anything else (also under --force) falls back to en, never reaches the markup raw.
+    if not isinstance(lang, str) or not LANG_TAG.match(lang):
+        lang = "en"
+    page = re.sub(r'<html lang="[^"]*"', lambda m: f'<html lang="{lang}"', page, count=1)
     title = audit.get("title")
-    if title:
+    if isinstance(title, str) and title:
         safe = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         page = re.sub(r"<title>.*?</title>", lambda m: f"<title>{safe}</title>", page, count=1, flags=re.S)
     return page
@@ -45,12 +49,18 @@ def main():
     a = ap.parse_args()
 
     with open(a.audit, encoding="utf-8") as f:
-        audit = json.load(f)
+        try:
+            audit = json.load(f)
+        except json.JSONDecodeError as e:
+            print(f"[ERROR] not valid JSON: {e}")
+            return 1
     err, warn = validate(audit)
     for w in warn:
         print("[WARN] ", w)
     for e in err:
         print("[ERROR]", e)
+    if not isinstance(audit, dict):
+        return 1
     if err and not a.force:
         print(f"Not built: {len(err)} error(s). Fix them or pass --force.")
         return 1

@@ -1167,7 +1167,7 @@ const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const deep=v=>typeof v=="string"?esc(v):Array.isArray(v)?v.map(deep):v&&typeof v=="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])):v;
 const RAW=JSON.parse(document.getElementById("audit").textContent),D=deep(RAW);
 if(RAW.title)document.title=RAW.title;
-const checks=D.checks||null,funnel=D.funnel||null,leaks=D.leaks||null,stage=D.stage||null,G=L.groups,lenses=D.lenses,route=D.route||[];
+const checks=D.checks||null,funnel=D.funnel||null,leaks=D.leaks||null,stage=D.stage||null,G=L.groups,lenses=D.lenses||[],route=D.route||[];
 const ops=D.ops.map((o,i)=>({...o,id:i+1,ice:o.I*o.C*o.E,eff:11-o.E}));
 const sorted=[...ops].sort((a,b)=>b.ice-a.ice||a.id-b.id);
 const top3=sorted.slice(0,3).map(o=>o.id);
@@ -1178,7 +1178,7 @@ const GL={},GLM={};Object.entries(RAW.glossary||{}).forEach(([k,v])=>{GL[k]=GLM[
 const plural=(n,f)=>{if(f.length<3)return n==1?f[0]:f[1];const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b==1?f[0]:b>=2&&b<=4?f[1]:f[2]};
 const pf=r=>(r>0&&r<0.01?r.toLocaleString(L.locale,{maximumSignificantDigits:1}):r<1?r.toLocaleString(L.locale,{maximumFractionDigits:2}):r<10?r.toLocaleString(L.locale,{maximumFractionDigits:1}):Math.round(r).toLocaleString(L.locale))+"%";
 const fmt=n=>n.toLocaleString(L.locale);
-const health=Math.round(lenses.reduce((a,b)=>a+b.s,0)/lenses.length);
+const health=lenses.length?Math.round(lenses.reduce((a,b)=>a+b.s,0)/lenses.length):0;
 const qw=ops.filter(o=>o.I>=6&&o.eff<=5).length;
 const conf=sources.length?Math.round(sources.reduce((a,s)=>a+(s[2]=="ok"?1:s[2]=="demo"?.6:0),0)/sources.length*100):0;
 const tok=v=>String(v).replace(/\{(health|qw|n|conf)\}/g,(_,k)=>({health,qw,n:ops.length,conf})[k]);
@@ -1216,9 +1216,9 @@ const AT=D.attachments||[];if(AT.length){document.getElementById("attBox").hidde
 if(D.next_audit){const na=document.getElementById("nextAudit");na.hidden=false;na.innerHTML=`<b>${L.nextAudit}:</b> ${D.next_audit}`}
 const cb=document.getElementById("confBar");cb.style.width=conf+"%";cb.className=conf<40?"low":conf<70?"mid":"";
 document.getElementById("confNum").textContent=conf+"%";
-const keys=Object.keys(GL).sort((a,b)=>b.length-a.length);
-const rx=new RegExp("(?<![A-Za-zА-Яа-яІіЇїЄєҐґ0-9])("+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-zА-Яа-яІіЇїЄєҐґ0-9])","g");
-const wrapTerms=root=>{root.querySelectorAll("p,li,td,dd,h3,.lab,.ttl,.chk>div>span:first-child,.chk small").forEach(el=>{if(el.closest("nav,svg,.chips,#tip,.gloss,summary .tag"))return;const seen=new Set();const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".t,code,svg,button")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const s=n.nodeValue;rx.lastIndex=0;if(!rx.test(s))return;rx.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while(m=rx.exec(s)){const k=m[1];if(seen.has(k))continue;seen.add(k);f.append(s.slice(last,m.index));const b=document.createElement("button");b.className="t";b.type="button";b.dataset.k=k;b.dataset.g=GL[k].g;b.textContent=k;f.append(b);last=m.index+k.length}if(last){f.append(s.slice(last));n.replaceWith(f)}})})};
+const keys=Object.keys(GL).filter(k=>k.trim()).sort((a,b)=>b.length-a.length);
+const rx=keys.length?new RegExp("(?<![A-Za-zА-Яа-яІіЇїЄєҐґ0-9])("+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-zА-Яа-яІіЇїЄєҐґ0-9])","g"):null;
+const wrapTerms=root=>{if(!rx)return;root.querySelectorAll("p,li,td,dd,h3,.lab,.ttl,.chk>div>span:first-child,.chk small").forEach(el=>{if(el.closest("nav,svg,.chips,#tip,.gloss,summary .tag"))return;const seen=new Set();const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".t,code,svg,button")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const s=n.nodeValue;rx.lastIndex=0;if(!rx.test(s))return;rx.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while(m=rx.exec(s)){const k=m[1];if(!k){rx.lastIndex++;continue}if(seen.has(k))continue;seen.add(k);f.append(s.slice(last,m.index));const b=document.createElement("button");b.className="t";b.type="button";b.dataset.k=k;b.dataset.g=GL[k].g;b.textContent=k;f.append(b);last=m.index+k.length}if(last){f.append(s.slice(last));n.replaceWith(f)}})})};
 wrapTerms(document.body);
 wrapCells();
 document.getElementById("gloss").innerHTML=Object.keys(GLM).sort((a,b)=>a.localeCompare(b)).map(k=>`<dt>${esc(k)}</dt><dd>${GL[k].d}</dd>`).join("");

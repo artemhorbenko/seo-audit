@@ -6,10 +6,23 @@
   "lang",
   "text",
   "lenses",
+  "kpis",
   "ops",
   "detail",
   "plans",
   "sources"
+ ],
+ "anyOf": [
+  {
+   "required": [
+    "leaks"
+   ]
+  },
+  {
+   "required": [
+    "funnel"
+   ]
+  }
  ],
  "properties": {
   "lang": {
@@ -26,7 +39,7 @@
   },
   "text": {
    "type": "object",
-   "description": "Report's own text. Tokens {health} {qw} {n} {conf} are replaced; [[words]] are highlighted in red. A missing or empty key removes that element.",
+   "description": "Report's own text. Tokens {health} {qw} {n} {conf} are replaced; [[words]] are highlighted in red. A missing or empty key removes that element (the validator warns when a section heading ...H is missing).",
    "properties": {
     "label": {
      "type": "string"
@@ -124,7 +137,8 @@
       "description": "Source id or name; required for literal numbers."
      }
     }
-   }
+   },
+   "minItems": 1
   },
   "funnel": {
    "type": "array",
@@ -197,7 +211,8 @@
       "description": "Name of the source the numbers came from; required when v is a number."
      }
     }
-   }
+   },
+   "minItems": 1
   },
   "stage": {
    "type": "object",
@@ -679,6 +694,9 @@
       "description": "Inflected forms that also get the tooltip."
      }
     }
+   },
+   "propertyNames": {
+    "minLength": 1
    }
   },
   "handoff": {

@@ -12,6 +12,7 @@
 - **Data sources:** read-only Search Console API, GA4 sessions by host name, `PSI_API_KEY` / `CRUX_API_KEY` or local Lighthouse (lab), SerpApi as a dated snapshot; sources take `id`, `url`, `date`, `period`, `via`. Credential-like URLs fail validation; stale sources and long notes warn.
 - **Snippet copy as `{t, d, why}`** rendered as a small table; `watch` leading indicator per task; `depends` accepts task ids (`SEO-02`).
 - **Report:** darker light-mode amber with glyphs or words on every status mark (readable without colour), wrapping source rows with period and method, percent rule (2 decimals under 1%, 1 under 10%), KPI words in the body font, Ukrainian plurals, glossary aliases. `check_report.py` names the widest element on sideways scroll. `validate_audit.py --top3`, ICE-tie warning at rank 3.
+- **Stricter, safer validation:** an unsupported `lang`, a lens count other than 11, missing `kpis` or a missing leaks/funnel picture are now errors (they broke the page or failed `check_report.py`); a missing section heading only warns (the template drops it). Malformed containers, `null` items and impossible dates fail with an error instead of a traceback. `build_report.py` writes only a safe language tag into `<html lang>`, and an empty glossary no longer freezes the page.
 - Plugin README and LICENSE, `claude plugin eval` cases, trigger prompts for the name clash with claude-seo's `seo-audit` skill.
 
 ## 1.1.0 - 2026-11-24

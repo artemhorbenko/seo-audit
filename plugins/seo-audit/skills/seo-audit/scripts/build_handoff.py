@@ -302,12 +302,18 @@ def main():
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     with open(a.audit, encoding="utf-8") as f:
-        audit = json.load(f)
+        try:
+            audit = json.load(f)
+        except json.JSONDecodeError as e:
+            print(f"[ERROR] not valid JSON: {e}")
+            return 1
     err, warn = validate(audit)
     for w in warn:
         print("[WARN] ", w)
     for e in err:
         print("[ERROR]", e)
+    if not isinstance(audit, dict):
+        return 1
     if err and not a.force:
         print(f"Not built: {len(err)} error(s). Fix them or pass --force.")
         return 1

@@ -15,6 +15,7 @@ plugins/seo-audit/                     the only folder that ships to users
     references/                        lenses, data sources, report spec, handoff spec, audit.schema.json
     assets/                            report-template.html, example audits (uk, en)
     scripts/                           validate_audit, build_report, build_handoff, check_report
+tests/                                 broken-input regression checks (not shipped)
 evals/                                 scenarios, trigger prompts, results log (anonymised)
 docs/                                  README screenshots, example hands-off brief
 seo-audit-skill.zip                    Claude app upload, rebuilt on every skill change
@@ -44,6 +45,7 @@ python $S/scripts/validate_audit.py --top3 audit.json
 python $S/scripts/build_handoff.py audit.json handoff.md --json tasks.json
 python $S/scripts/claims.py audit.json --out claims.md
 python $S/scripts/check_report.py report.html --out ./report-check   # needs playwright + Chromium (a venv)
+python tests/test_broken_inputs.py                                  # broken inputs fail cleanly
 ```
 
 Before committing a template or script change, run them on every `assets/example-audit*.json`, check that a deliberately broken input fails, and regenerate `docs/example.handoff.md` from the English example. For screenshots in the real typeface without access to Google Fonts, install Sofia Sans and Sofia Sans Condensed locally.
