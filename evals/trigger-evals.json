@@ -66,5 +66,45 @@
  {
   "query": "Make a pitch deck for our seed round",
   "should_trigger": false
+ },
+ {
+  "query": "run seo-audit on example.com and give me the report plus a task list my coding agent can implement",
+  "should_trigger": true,
+  "note": "name clash: claude-seo also ships a skill named seo-audit"
+ },
+ {
+  "query": "Our Search Console clicks dropped since the redesign. Audit it and write handoff.md for Claude Code.",
+  "should_trigger": true,
+  "note": "name clash: claude-seo also ships a skill named seo-audit"
+ },
+ {
+  "query": "We switch from www.example.com to new.example.com next week. Is it safe for SEO? Compare both hosts URL by URL.",
+  "should_trigger": true,
+  "note": "launch-readiness mode"
+ },
+ {
+  "query": "Here is last month's audit.json. Re-audit the site and mark which findings are fixed.",
+  "should_trigger": true,
+  "note": "previous run"
+ },
+ {
+  "query": "зроби SEO-аудит перед переїздом на новий домен: чи можна перемикати?",
+  "should_trigger": true,
+  "note": "launch-readiness mode, Ukrainian"
+ },
+ {
+  "query": "Use the claude-seo plugin's /seo audit command for a quick scored checklist of example.com",
+  "should_trigger": false,
+  "note": "name clash: claude-seo also ships a skill named seo-audit; the user names the other plugin"
+ },
+ {
+  "query": "Check the on-page SEO of this one URL: https://example.com/pricing",
+  "should_trigger": false,
+  "note": "single page, not a site audit"
+ },
+ {
+  "query": "Generate hreflang tags for our three language versions",
+  "should_trigger": false,
+  "note": "generation task, not an audit"
  }
 ]
