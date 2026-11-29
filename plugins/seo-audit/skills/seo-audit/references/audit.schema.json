@@ -121,7 +121,7 @@
      },
      "src": {
       "type": "string",
-      "description": "Name of the source the number came from; required for literal numbers."
+      "description": "Source id or name; required for literal numbers."
      }
     }
    }
@@ -408,6 +408,10 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 10
+     },
+     "key": {
+      "type": "string",
+      "description": "Optional stable slug carried between runs (diff_audit.py matches on it)."
      }
     }
    }
@@ -484,8 +488,30 @@
      },
      "copy": {
       "type": "array",
+      "description": "Snippet variants: {t: title, d: description, why} objects (preferred) or plain strings.",
       "items": {
-       "type": "string"
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "required": [
+          "t"
+         ],
+         "properties": {
+          "t": {
+           "type": "string"
+          },
+          "d": {
+           "type": "string"
+          },
+          "why": {
+           "type": "string"
+          }
+         }
+        }
+       ]
       }
      },
      "owner": {
@@ -503,9 +529,16 @@
      "depends": {
       "type": "array",
       "items": {
-       "type": "integer"
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
       },
-      "description": "Opportunity ids (1-based) that must be done first."
+      "description": "Opportunity ids (1-based integers, or the brief's task ids such as \"SEO-02\") that must be done first."
      },
      "targets": {
       "type": "array",
@@ -541,6 +574,10 @@
      },
      "rollback": {
       "type": "string"
+     },
+     "watch": {
+      "type": "string",
+      "description": "Optional leading indicator: metric, where to read it, when."
      }
     }
    }
@@ -589,6 +626,32 @@
        "demo",
        "no"
       ]
+     },
+     "id": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "description": "Never with key=, api_key=, token= or access_token=."
+     },
+     "date": {
+      "type": "string",
+      "description": "YYYY-MM-DD the data was read"
+     },
+     "period": {
+      "type": "string",
+      "description": "Data period, e.g. 2026-08-28..2026-11-27"
+     },
+     "via": {
+      "type": "string",
+      "enum": [
+       "opened",
+       "api",
+       "export",
+       "snippet",
+       "snapshot",
+       "lab"
+      ]
      }
     }
    }
@@ -607,6 +670,13 @@
      },
      "d": {
       "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Inflected forms that also get the tooltip."
      }
     }
    }
@@ -661,6 +731,135 @@
      }
     }
    }
+  },
+  "skill": {
+   "type": "string",
+   "description": "Optional. Plugin that wrote the file (\"seo-audit\"); the validator hook uses it to stay silent for other skills' audit.json."
+  },
+  "audited": {
+   "type": "string",
+   "description": "Optional. Audit date YYYY-MM-DD; source dates are compared with it (default: today)."
+  },
+  "site": {
+   "type": "string",
+   "description": "Optional. The host audited, as the person named it (a subdomain counts)."
+  },
+  "launch": {
+   "type": "object",
+   "description": "Optional. Launch-readiness mode: a candidate host is about to replace the live one. Rendered as a verdict strip under the headline and as the first section of the brief.",
+   "required": [
+    "candidate",
+    "baseline",
+    "ready"
+   ],
+   "properties": {
+    "candidate": {
+     "type": "string"
+    },
+    "baseline": {
+     "type": "string"
+    },
+    "ready": {
+     "type": "boolean"
+    },
+    "blockers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "What must be fixed before the switch, one line each."
+    }
+   }
+  },
+  "prev": {
+   "type": "array",
+   "description": "Optional. Every finding of an earlier audit (any skill of this family) and where it stands now.",
+   "items": {
+    "type": "object",
+    "required": [
+     "t",
+     "st"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "t": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string",
+      "enum": [
+       "fixed",
+       "partial",
+       "open",
+       "new",
+       "na",
+       "decided"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "decisions": {
+   "type": "array",
+   "description": "Optional. Owner decisions already taken; never re-propose them.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "what"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "cost": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "attachments": {
+   "type": "array",
+   "description": "Optional. Side files next to audit.json (url-parity.csv, crawl.jsonl) listed in the data section and the brief.",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "path"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "next_audit": {
+   "type": "string",
+   "description": "Optional. Re-run date YYYY-MM-DD, shown in the data section and the brief."
   }
  }
 }

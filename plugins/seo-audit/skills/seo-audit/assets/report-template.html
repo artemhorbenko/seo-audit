@@ -11,10 +11,10 @@
 /* VOICE work: an SEO audit read by a site owner and their developer, dense and calm
    IDEA an annual-report spread: the biggest search leak as headline, one solid vermilion mass marks it
    PICTURE leaks vs target (CTR by position band, indexed share); then SEO lens radar, technical checklist, search path, impact/effort matrix
-   COLOUR white / black ink, vermilion #ff4a1c for the constraint and top bets, amber for warnings; night on #120d0b
+   COLOUR white / black ink, vermilion #ff4a1c for the constraint and top bets, amber for warnings (text/marks #9a5f00 = 3:1+ on white, #d98a00 only as a labelled fill); every status mark also has a glyph or word; night on #120d0b
    TYPE Sofia Sans Condensed 800 for titles and figures + Sofia Sans for text (both Cyrillic)
    LAYOUT laptop: title + 4 figures across, funnel full width; then two-column bands. phone: everything stacks, tables become cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efe9);--mute:light-dark(#5d5a57,#b3aca5);--line:light-dark(#e6e2de,#2e2622);--soft:light-dark(#f6f3f0,#1c1512);--red:light-dark(#ff4a1c,#ff6a43);--amber:light-dark(#d98a00,#f2b23a);--ok:light-dark(#111111,#f4efe9)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efe9);--mute:light-dark(#5d5a57,#b3aca5);--line:light-dark(#e6e2de,#2e2622);--soft:light-dark(#f6f3f0,#1c1512);--red:light-dark(#ff4a1c,#ff6a43);--amber:light-dark(#9a5f00,#f2b23a);--amber-fill:light-dark(#d98a00,#f2b23a);--ok:light-dark(#111111,#f4efe9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -60,14 +60,14 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Sofia
 .lens{display:grid;grid-template-columns:22px minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
 .meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;background:var(--ink)}
-.meter i.low{background:var(--red)}.meter i.mid{background:var(--amber)}
+.meter i.low{background:var(--red)}.meter i.mid{background:var(--amber-fill)}
 .lens b{font-family:"Sofia Sans Condensed",sans-serif;font-size:18px;text-align:right}
 .route{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:26px;position:relative}
 .route::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:4px;background:var(--line)}
 .stop{position:relative;text-align:center;padding:0 6px}
 .dot{width:46px;height:46px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;border:4px solid var(--bg);background:var(--ink);color:var(--bg);font-weight:800;position:relative}
 .alt .dot{border-color:var(--soft)}
-.stop.warn .dot{background:var(--amber);color:#111}
+.stop.warn .dot{background:var(--amber-fill);color:#111}
 .stop.bad .dot{background:var(--red);color:#fff}
 .stop h3{font-size:15px}
 .stop p{font-size:13px;color:var(--mute);margin:0}
@@ -97,7 +97,9 @@ tr.top td:first-child{color:var(--red);font-weight:800}
 .card dt{font-size:13px;color:var(--mute)}
 .card dd{margin:0 0 10px}
 .src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:15px;margin-top:12px}
-.src span:nth-child(even){white-space:nowrap;font-size:13px;font-weight:700}
+.src>span{min-width:0;overflow-wrap:anywhere}
+.src>span:nth-child(even){font-size:13px;font-weight:700;text-align:right}
+.src small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .st-ok{color:var(--ink)}.st-demo{color:var(--amber)}.st-no{color:var(--red)}
 .conf{margin-top:18px}
 .conf .meter{height:12px}
@@ -110,13 +112,13 @@ footer{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr) 4.5em}.step .track{grid-column:1/-1;grid-row:2}.note{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.ice{width:9em}}
 .seg{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:26px}
 .seg i{height:56px;border-radius:3px;background:var(--ink)}
-.seg i.p{background:var(--amber)}
+.seg i.p{background:var(--amber-fill)}
 .seg i.n{background:transparent;border:2px solid var(--red)}
 .checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:18px}
 .chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .chk small{display:block;color:var(--mute);font-size:13px}
 .mk{width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--ink)}
-.mk.p{background:var(--amber)}.mk.n{background:transparent;border:2px solid var(--red)}
+.mk.p{background:var(--amber-fill)}.mk.n{background:transparent;border:2px solid var(--red)}
 .st-pend{color:var(--amber)}
 @media(max-width:700px){.checks{grid-template-columns:minmax(0,1fr)}.seg i{height:40px}}
 .plan{margin-top:20px;border-top:2px solid var(--ink)}
@@ -175,10 +177,26 @@ footer{font-size:13px;color:var(--mute)}
 .chk>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
 .chk>div>span:first-child{flex:1 1 12em}
 .chk small{flex-basis:100%}
-.mk.ok{background:var(--ink)}.mk.warn{background:var(--amber)}.mk.bad{background:var(--red)}
+.mk.ok{background:var(--ink)}.mk.warn{background:var(--amber-fill)}.mk.bad{background:var(--red)}
+.mk{display:grid;place-items:center;font:800 13px/1 "Sofia Sans",system-ui,sans-serif;color:var(--bg)}.mk.ok::after{content:"✓"}.mk.warn::after{content:"!";color:#111}.mk.bad::after{content:"×";font-size:16px;color:#fff}
 .mk.nd{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);border:1.5px dashed var(--mute)}
 .chk.bad .v{color:var(--red)}.chk.nd .v{color:var(--mute);font-weight:600;font-family:inherit;font-size:13px}
 .legend span.nd::before{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);border:1.5px dashed var(--mute);box-sizing:border-box}
+.kpi .num .kw{font-family:"Sofia Sans",system-ui,sans-serif;font-size:.42em;font-weight:600;letter-spacing:0;color:var(--mute);margin:0 .2em}
+.launch{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:20px;padding:12px 16px;border-left:6px solid var(--ink);background:var(--soft)}
+.launch.no{border-color:var(--red)}
+.launch b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px}
+.launch.no b{color:var(--red)}
+.launch span{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.launch ol{flex-basis:100%;margin:4px 0 0;padding-left:1.3em;font-size:15px}
+.sttag{display:inline-block;font-size:12px;font-weight:700;margin-top:4px}
+.stop.warn .sttag{color:var(--amber)}.stop.bad .sttag{color:var(--red)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 6px;border-top:2px solid var(--ink);padding-top:12px}
+.counts div{font-size:14px;color:var(--mute)}.counts b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:34px;color:var(--ink);line-height:1}
+.pst{font-size:13px;font-weight:700;white-space:nowrap}
+.pst.fixed::before{content:"✓ "}.pst.open,.pst.new{color:var(--red)}.pst.open::before{content:"● "}.pst.new::before{content:"+ "}.pst.partial{color:var(--amber)}.pst.partial::before{content:"◐ "}.pst.na,.pst.decided{color:var(--mute)}
+.lst{margin:8px 0 0;padding-left:1.2em;font-size:15px}.lst li{margin-bottom:6px;overflow-wrap:anywhere}.lst small{color:var(--mute)}
+.copyt td{font-size:14px;padding:6px}.copyt td small{display:block;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -201,6 +219,7 @@ footer{font-size:13px;color:var(--mute)}
 <span class="demo" data-t="label"></span>
 <h1 data-t="headline"></h1>
 <p class="lead" data-t="lead"></p>
+<div class="launch" id="launch" hidden></div>
 <div class="kpis" id="kpis"></div>
 <div class="funnel" id="funnel" data-i18n-aria="aFunnel" aria-label=""></div>
 <p class="lead" style="font-size:14px" data-t="funnelNote"></p>
@@ -208,9 +227,16 @@ footer{font-size:13px;color:var(--mute)}
 </div></header>
 
 <nav class="nav" data-i18n-aria="aNav" aria-label="">
-<a href="#lenses" data-i18n="navLenses"></a><a href="#tech" data-i18n="navTech"></a><a href="#journey" data-i18n="navJourney"></a><a href="#matrix" data-i18n="navMatrix"></a><a href="#ops" data-i18n="navOps"></a><a href="#next" data-i18n="navNext"></a><a href="#plan" data-i18n="navPlan"></a><a href="#data" data-i18n="navData"></a>
+<a href="#prev" data-i18n="navPrev"></a><a href="#lenses" data-i18n="navLenses"></a><a href="#tech" data-i18n="navTech"></a><a href="#journey" data-i18n="navJourney"></a><a href="#matrix" data-i18n="navMatrix"></a><a href="#ops" data-i18n="navOps"></a><a href="#next" data-i18n="navNext"></a><a href="#plan" data-i18n="navPlan"></a><a href="#data" data-i18n="navData"></a>
 </nav>
 <div id="tip" role="tooltip"></div>
+
+<section class="band" id="prev" hidden><div class="wrap">
+<h2 data-t="prevH"></h2>
+<p data-t="prevP"></p>
+<div class="counts" id="prevCounts"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th data-i18n="thFinding"></th><th data-i18n="thNow"></th><th data-i18n="thNote"></th></tr></thead><tbody id="prevBody"></tbody></table></div>
+</div></section>
 
 <section class="band alt" id="lenses"><div class="wrap">
 <h2 data-t="lensesH"></h2>
@@ -273,8 +299,11 @@ footer{font-size:13px;color:var(--mute)}
 <div class="conf"><div class="lens" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em"><span data-i18n="conf"></span><div class="meter"><i id="confBar"></i></div><b id="confNum"></b></div></div>
 <h3 style="margin-top:22px" data-i18n="answers"></h3>
 <dl class="answers" id="answers"></dl>
+<div id="decBox" hidden><h3 style="margin-top:22px" data-i18n="decided"></h3><ul class="lst" id="dec"></ul></div>
 </div>
-<div class="src" id="src"></div>
+<div><div class="src" id="src"></div>
+<div id="attBox" hidden><h3 style="margin-top:22px" data-i18n="attach"></h3><ul class="lst" id="att"></ul></div>
+<p id="nextAudit" style="margin-top:18px;font-size:15px" hidden></p></div>
 </div>
 <details><summary data-i18n="gloss"></summary><p data-i18n="glossHint"></p><dl class="gloss" id="gloss"></dl></details>
 <details><summary data-i18n="how"></summary><div data-t="how"></div></details>
@@ -1110,7 +1139,7 @@ footer{font-size:13px;color:var(--mute)}
 <script>
 {
 const UI={
- uk:{locale:"uk-UA",navLenses:"Лінзи",navTech:"Техніка",navJourney:"Шлях у пошуку",navMatrix:"Матриця",navOps:"Можливості",navNext:"Наступні кроки",navPlan:"Повний план",navData:"Дані",
+ uk:{locale:"uk-UA",navLenses:"Лінзи",navTech:"Техніка",navJourney:"Шлях у пошуку",navMatrix:"Матриця",navOps:"Можливості",navNext:"Наступні кроки",navPlan:"Повний план",navData:"Дані",navPrev:"Що змінилося",thFinding:"Знахідка",thNow:"Зараз",thNote:"Примітка",decided:"Рішення власника (не пропонувати знову)",attach:"Додатки",nextAudit:"Наступний аудит",launchOk:"Готово до перемикання",launchNo:"Не готово до перемикання",launchVs:"кандидат {c} замість {b}",blockers:"Блокери",prevSt:{fixed:"виправлено",partial:"частково",open:"досі відкрито",new:"нове",na:"неактуально",decided:"вирішено власником"},rows:["рядок","рядки","рядків"],srcSt:{ok:"використано",demo:"частково",no:"немає"},copyT:"Title",copyD:"Description",copyW:"Чому",
   aNav:"Розділи",aFunnel:"Втрати проти цілі",aStage:"Етап пошукової зрілості",aRadar:"Радар оцінок за SEO-лінзами",aMatrix:"Матриця вплив–зусилля",aFilter:"Фільтр",
   lgOk:"Працює",lgWarn:"Є втрати",lgBad:"Блокує трафік",ckOk:"Гаразд",ckWarn:"Варто виправити",ckBad:"Критично",ckNd:"Немає даних",fAll:"Усі",fOpt:"Оптимізація",fEx:"Дослідження",thOp:"Можливість",thLens:"Лінза",thType:"Тип",
   expand:"Розгорнути всі",collapse:"Згорнути всі",conf:"Впевненість звіту",answers:"Відповіді на старті",gloss:"Словник термінів",
@@ -1120,7 +1149,7 @@ const UI={
   stageLbl:"Етап пошукової зрілості",stages:["Доступний","Індексується","Ранжується","Отримує кліки","Приводить клієнтів"],
   groups:{access:"Доступ для пошуку",match:"Відповідність запиту",serp:"Вибір у видачі",trust:"Авторитет і попит"},
   qWin:"Швидкі перемоги",qBig:"Великі ставки",qSmall:"Дрібниці",qPit:"Пастки часу",axE:"Зусилля →",axI:"Вплив →",noData:"немає даних",target:"ціль"},
- en:{locale:"en-US",navLenses:"Lenses",navTech:"Technical",navJourney:"Search path",navMatrix:"Matrix",navOps:"Opportunities",navNext:"Next steps",navPlan:"Full plan",navData:"Data",
+ en:{locale:"en-US",navLenses:"Lenses",navTech:"Technical",navJourney:"Search path",navMatrix:"Matrix",navOps:"Opportunities",navNext:"Next steps",navPlan:"Full plan",navData:"Data",navPrev:"Since last audit",thFinding:"Finding",thNow:"Now",thNote:"Note",decided:"Owner decisions (do not re-propose)",attach:"Attachments",nextAudit:"Next audit",launchOk:"Ready to switch",launchNo:"Not ready to switch",launchVs:"candidate {c} replacing {b}",blockers:"Blockers",prevSt:{fixed:"fixed",partial:"partial",open:"still open",new:"new",na:"no longer applies",decided:"decided by owner"},rows:["row","rows"],srcSt:{ok:"used",demo:"partial",no:"missing"},copyT:"Title",copyD:"Description",copyW:"Why",
   aNav:"Sections",aFunnel:"Leaks vs target",aStage:"Search maturity stage",aRadar:"SEO lens scores radar",aMatrix:"Impact–effort matrix",aFilter:"Filter",
   lgOk:"Works",lgWarn:"Leaks",lgBad:"Blocks traffic",ckOk:"OK",ckWarn:"Worth fixing",ckBad:"Critical",ckNd:"No data",fAll:"All",fOpt:"Optimize",fEx:"Explore",thOp:"Opportunity",thLens:"Lens",thType:"Type",
   expand:"Expand all",collapse:"Collapse all",conf:"Report confidence",answers:"Answers at the start",gloss:"Glossary",
@@ -1145,7 +1174,9 @@ const top3=sorted.slice(0,3).map(o=>o.id);
 const plans=D.plans||{},detail=D.detail||{};
 const answers=(D.answers||[]).map(a=>[a.q,a.a,a.skipped]);
 const sources=(D.sources||[]).map(s=>[s.name,s.note,s.status]);
-const GL={};Object.entries(RAW.glossary||{}).forEach(([k,v])=>GL[k]={g:esc(v.g),d:esc(v.d)});
+const GL={},GLM={};Object.entries(RAW.glossary||{}).forEach(([k,v])=>{GL[k]=GLM[k]={g:esc(v.g),d:esc(v.d)};(v.aliases||[]).forEach(a=>{if(a&&!GL[a])GL[a]={g:esc(v.g),d:esc(v.d),of:esc(k)}})});
+const plural=(n,f)=>{if(f.length<3)return n==1?f[0]:f[1];const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b==1?f[0]:b>=2&&b<=4?f[1]:f[2]};
+const pf=r=>(r>0&&r<0.01?r.toLocaleString(L.locale,{maximumSignificantDigits:1}):r<1?r.toLocaleString(L.locale,{maximumFractionDigits:2}):r<10?r.toLocaleString(L.locale,{maximumFractionDigits:1}):Math.round(r).toLocaleString(L.locale))+"%";
 const fmt=n=>n.toLocaleString(L.locale);
 const health=Math.round(lenses.reduce((a,b)=>a+b.s,0)/lenses.length);
 const qw=ops.filter(o=>o.I>=6&&o.eff<=5).length;
@@ -1153,12 +1184,12 @@ const conf=sources.length?Math.round(sources.reduce((a,s)=>a+(s[2]=="ok"?1:s[2]=
 const tok=v=>String(v).replace(/\{(health|qw|n|conf)\}/g,(_,k)=>({health,qw,n:ops.length,conf})[k]);
 const rich=v=>tok(v).replace(/\[\[(.+?)\]\]/g,'<span class="red">$1</span>');
 const T=D.text||{};
+const kw=v=>String(v).split(/(\s+)/).map(w=>/\d|^\s*$/.test(w)||/^[%/×+–—-]$/.test(w)?w:`<span class="kw">${w}</span>`).join("");
 document.querySelectorAll("[data-t]").forEach(e=>{const v=T[e.dataset.t];if(v==null||v===""||(Array.isArray(v)&&!v.length)){e.remove();return}e.innerHTML=Array.isArray(v)?v.map((x,i)=>`<p>${i+1}. ${rich(x)}</p>`).join(""):(e.dataset.t=="footer"?" · ":"")+rich(v)});
-document.getElementById("kpis").innerHTML=(D.kpis||[]).map(k=>`<div class="kpi"><div class="num${k.hot?" red":""}">${tok(k.v)}</div><small>${tok(k.l)}</small></div>`).join("");
-const pc=x=>(Math.round(x*10)/10).toString().replace(".",",")+"%";
+document.getElementById("kpis").innerHTML=(D.kpis||[]).map(k=>`<div class="kpi"><div class="num${k.hot?" red":""}">${kw(tok(k.v))}</div><small>${tok(k.l)}</small></div>`).join("");
 const fb=document.getElementById("funnel");
-if(leaks)fb.innerHTML=leaks.map(f=>{const nd=f.v==null||!f.b,r=nd?0:f.v/f.b*100,bw=nd?0:Math.min(r/f.t,1)*100;return `<div class="step hot${nd?" nd":""}"><div class="lab">${f.l}<small>${nd?L.noData:fmt(+RAW.leaks[leaks.indexOf(f)].v)+" / "+fmt(+RAW.leaks[leaks.indexOf(f)].b)+(f.sub?" · "+f.sub:"")}</small></div><div class="track" style="--w:${Math.max(bw,1)}%">${nd?`<span class="ndl">${L.noData}</span>`:`<div class="bar" style="width:${bw}%"></div>`}<span class="note">${L.target} ${f.t}%</span></div><div class="pct red">${nd?"—":(r>0&&r<0.1?r.toLocaleString(L.locale,{maximumSignificantDigits:1}):r<1?r.toLocaleString(L.locale,{maximumFractionDigits:2}):(Math.round(r*10)/10).toLocaleString(L.locale))+"%"}</div></div>`}).join("");
-else if(funnel)fb.innerHTML=funnel.slice(1).map((f,i)=>{const prev=funnel[i].n,nd=f.n==null||prev==null,r=nd?0:f.n/prev*100,shown=nd?"—":r>100?(f.n/prev).toLocaleString(L.locale,{maximumFractionDigits:1,minimumFractionDigits:1})+"×":Math.round(r)+"%",bw=Math.min(r,100);return `<div class="step${f.hot?" hot":""}${nd?" nd":""}"><div class="lab">${f.l}<small>${f.n==null?L.noData:fmt(f.n)}${f.sub?" · "+f.sub:""}</small></div><div class="track" style="--w:${nd?0:bw}%">${nd?`<span class="ndl">${L.noData}</span>`:`<div class="bar" style="width:${bw}%"></div>`}${f.note?`<span class="note">← ${f.note}</span>`:""}</div><div class="pct${f.hot?" red":""}">${shown}</div></div>`}).join("");
+if(leaks)fb.innerHTML=leaks.map(f=>{const nd=f.v==null||!f.b,r=nd?0:f.v/f.b*100,bw=nd?0:Math.min(r/f.t,1)*100;return `<div class="step hot${nd?" nd":""}"><div class="lab">${f.l}<small>${nd?L.noData:fmt(+RAW.leaks[leaks.indexOf(f)].v)+" / "+fmt(+RAW.leaks[leaks.indexOf(f)].b)+(f.sub?" · "+f.sub:"")}</small></div><div class="track" style="--w:${Math.max(bw,1)}%">${nd?`<span class="ndl">${L.noData}</span>`:`<div class="bar" style="width:${bw}%"></div>`}<span class="note">${L.target} ${f.t}%</span></div><div class="pct red">${nd?"—":pf(r)}</div></div>`}).join("");
+else if(funnel)fb.innerHTML=funnel.slice(1).map((f,i)=>{const prev=funnel[i].n,nd=f.n==null||prev==null,r=nd?0:f.n/prev*100,shown=nd?"—":r>100?(f.n/prev).toLocaleString(L.locale,{maximumFractionDigits:1,minimumFractionDigits:1})+"×":pf(r),bw=Math.min(r,100);return `<div class="step${f.hot?" hot":""}${nd?" nd":""}"><div class="lab">${f.l}<small>${f.n==null?L.noData:fmt(f.n)}${f.sub?" · "+f.sub:""}</small></div><div class="track" style="--w:${nd?0:bw}%">${nd?`<span class="ndl">${L.noData}</span>`:`<div class="bar" style="width:${bw}%"></div>`}${f.note?`<span class="note">← ${f.note}</span>`:""}</div><div class="pct${f.hot?" red":""}">${shown}</div></div>`}).join("");
 else fb.remove();
 if(!stage)document.getElementById("stage").remove();else document.getElementById("stage").innerHTML=`<div class="st-row">${L.stages.map((s,i)=>`<span class="st${i<stage.cur?" past":""}${i==stage.cur?" cur":""}">${s}</span>`).join("")}</div><p><b>${L.stageLbl}: ${L.stages[stage.cur]}.</b> ${stage.note}</p>`;
 const ckEl=document.getElementById("checks");if(!checks||!checks.length)document.getElementById("tech").remove();else ckEl.innerHTML=checks.map(c=>`<div class="chk ${c.st}"><span class="mk ${c.st}" aria-label="${({ok:L.ckOk,warn:L.ckWarn,bad:L.ckBad,nd:L.ckNd})[c.st]}"></span><div><span>${c.t}</span><span class="v">${c.st=="nd"?L.noData:c.v||""}</span>${c.note?`<small>${c.note}</small>`:""}</div></div>`).join("");
@@ -1167,17 +1198,22 @@ document.getElementById("answers").innerHTML=answers.map(a=>`<dt>${a[0]}</dt><dd
 const ic=(id,c="")=>`<svg class="ico ${c}"><use href="#i-${id}"/></svg>`;
 const cls=s=>s<40?"low":s<60?"mid":"";
 document.getElementById("lensList").innerHTML=Object.keys(G).map(g=>`<div class="group"><h3>${G[g]}</h3>${lenses.filter(l=>l.g==g).map(l=>`<div class="lens">${ic(l.i)}<span>${l.n||l.k}</span><div class="meter"><i class="${cls(l.s)}" style="width:${l.s}%"></i></div><b>${l.s}</b></div>`).join("")}</div>`).join("");
-document.getElementById("route").innerHTML=route.map((r,i)=>`<div class="stop ${r.st}"><div class="dot">${i+1}</div><div><span class="who">${r.w}</span><h3>${r.t}</h3><p>${r.p}</p></div></div>`).join("");
+document.getElementById("route").innerHTML=route.map((r,i)=>`<div class="stop ${r.st}"><div class="dot">${i+1}</div><div><span class="who">${r.w}</span><h3>${r.t}</h3><p>${r.p}</p>${r.st!="ok"?`<span class="sttag">${r.st=="bad"?"× "+L.lgBad:"! "+L.lgWarn}</span>`:""}</div></div>`).join("");
 const tb=document.getElementById("tbody");
 const wrapCells=()=>tb.querySelectorAll("td").forEach(td=>{if(td.firstElementChild&&td.firstElementChild.classList.contains("cv")&&td.childNodes.length==1)return;const s=document.createElement("span");s.className="cv";while(td.firstChild)s.append(td.firstChild);td.append(s)});
 const renderTable=f=>{tb.innerHTML=sorted.filter(o=>f=="all"||o.x==f).map(o=>`<tr class="${top3.includes(o.id)?"top":""}"><td class="n">${o.id}</td><td>${o.t} <span class="ev ${o.ev}">${o.ev=="obs"?L.obs:L.hyp}</span></td><td><span class="tag">${ic(o.l)}${o.ln}</span></td><td><span class="type ${o.x}">${o.x=="ex"?L.ex:L.opt}</span></td><td class="n">${o.I}</td><td class="n">${o.C}</td><td class="n">${o.E}</td><td><div class="ice"><b class="n">${o.ice}<small class="icef"> = ${o.I}×${o.C}×${o.E}</small></b><div class="meter"><i style="width:${o.ice/sorted[0].ice*100}%"></i></div></div></td></tr>`).join("")};
 renderTable("all");
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderTable(b.dataset.f);wrapTerms(tb);wrapCells()}));
 document.getElementById("cards").innerHTML=top3.map(id=>{const o=ops.find(x=>x.id==id),p=plans[id]||{};return `<article class="card"><div class="num">#${id}</div><h3>${o.t}</h3><span class="tag" style="color:var(--mute)">${ic(o.l)}${o.ln} · ICE ${o.ice}</span><dl>${p.h?`<dt>${L.hypo}</dt><dd>${p.h}</dd>`:""}${p.m?`<dt>${L.metricOk}</dt><dd>${p.m}</dd>`:""}${p.t?`<dt>${L.test}</dt><dd>${p.t}</dd>`:""}</dl></article>`}).join("");
-document.getElementById("planList").innerHTML=sorted.map(o=>{const d={why:"",steps:[],metric:"",effort:"",risk:"",...detail[o.id]},t=top3.includes(o.id);return `<details class="${t?"top":""}"${t?" open":""}><summary><span class="num">${o.id}</span><span class="ttl">${o.t}<small><span class="tag">${ic(o.l)}${o.ln}</span><span>ICE ${o.ice}</span><span>${o.x=="ex"?L.ex:L.opt}</span><span>${d.effort}</span><span class="ev ${o.ev}">${o.ev=="obs"?L.obs:L.hyp}</span></small></span><span class="arr" aria-hidden="true">▾</span></summary><div class="pbody"><div><h4>${L.why}</h4><p>${d.why}</p><dl class="facts"><dt>${L.metric}</dt><dd>${d.metric}</dd><dt>${L.effort}</dt><dd>${d.effort}</dd><dt>${L.risk}</dt><dd>${d.risk}</dd>${d.rtype?`<dt>${L.rtype}</dt><dd>${d.rtype}</dd><dt>${L.thr}</dt><dd>${d.thr}</dd>`:""}</dl>${d.pm?`<h4>${L.pm}</h4><p>${d.pm}</p>`:""}</div><div><h4>${L.todo}</h4><ol>${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${d.alt?`<h4>${L.alt}</h4><ul>${d.alt.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}${d.copy?`<h4>${L.copy}</h4><ul>${d.copy.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}</div></div></details>`}).join("");
+document.getElementById("planList").innerHTML=sorted.map(o=>{const d={why:"",steps:[],metric:"",effort:"",risk:"",...detail[o.id]},t=top3.includes(o.id);return `<details class="${t?"top":""}"${t?" open":""}><summary><span class="num">${o.id}</span><span class="ttl">${o.t}<small><span class="tag">${ic(o.l)}${o.ln}</span><span>ICE ${o.ice}</span><span>${o.x=="ex"?L.ex:L.opt}</span><span>${d.effort}</span><span class="ev ${o.ev}">${o.ev=="obs"?L.obs:L.hyp}</span></small></span><span class="arr" aria-hidden="true">▾</span></summary><div class="pbody"><div><h4>${L.why}</h4><p>${d.why}</p><dl class="facts"><dt>${L.metric}</dt><dd>${d.metric}</dd><dt>${L.effort}</dt><dd>${d.effort}</dd><dt>${L.risk}</dt><dd>${d.risk}</dd>${d.rtype?`<dt>${L.rtype}</dt><dd>${d.rtype}</dd><dt>${L.thr}</dt><dd>${d.thr}</dd>`:""}</dl>${d.pm?`<h4>${L.pm}</h4><p>${d.pm}</p>`:""}</div><div><h4>${L.todo}</h4><ol>${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${d.alt?`<h4>${L.alt}</h4><ul>${d.alt.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}${d.copy&&d.copy.length?`<h4>${L.copy}</h4>${d.copy.some(c=>typeof c=="object")?`<table class="copyt">${d.copy.map(c=>typeof c=="object"?`<tr><td><b>${c.t||""}</b>${c.d?`<small>${c.d}</small>`:""}${c.why?`<small>${L.copyW}: ${c.why}</small>`:""}</td></tr>`:`<tr><td>${c}</td></tr>`).join("")}</table>`:`<ul>${d.copy.map(s=>`<li>${s}</li>`).join("")}</ul>`}`:""}</div></div></details>`}).join("");
 const tg=document.getElementById("toggleAll");
 tg.addEventListener("click",()=>{const open=tg.getAttribute("aria-pressed")!="true";document.querySelectorAll("#planList details").forEach(d=>d.open=open);tg.setAttribute("aria-pressed",open);tg.textContent=open?L.collapse:L.expand});
-document.getElementById("src").innerHTML=sources.map(s=>`<span>${s[0]}</span><span class="st-${s[2]}">${s[1]}</span>`).join("");
+document.getElementById("src").innerHTML=(D.sources||[]).map(s=>`<span>${s.name}${s.note?`<small>${s.note}</small>`:""}${s.period||s.via||s.date?`<small>${[s.period,s.date&&!s.period?s.date:"",s.via].filter(Boolean).join(" · ")}</small>`:""}</span><span class="st-${s.status}">${s.status=="no"?"× ":s.status=="demo"?"◐ ":"✓ "}${L.srcSt[s.status]||s.status}</span>`).join("");
+const la=D.launch,lb=document.getElementById("launch");if(la&&la.candidate){lb.hidden=false;lb.className="launch"+(la.ready?"":" no");const bl=la.blockers||[];lb.innerHTML=`<b>${la.ready?"✓ "+L.launchOk:"× "+L.launchNo}</b><span>${L.launchVs.replace("{c}",la.candidate).replace("{b}",la.baseline)}${bl.length?" · "+L.blockers+": "+bl.length:""}</span>${bl.length?`<ol>${bl.map(b=>`<li>${b}</li>`).join("")}</ol>`:""}`}else lb.remove();
+const PV=D.prev||[];if(PV.length){document.getElementById("prev").hidden=false;const cnt={};PV.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);document.getElementById("prevCounts").innerHTML=["fixed","partial","open","new","decided","na"].filter(k=>cnt[k]).map(k=>`<div><b>${cnt[k]}</b>${L.prevSt[k]}</div>`).join("");document.getElementById("prevBody").innerHTML=PV.map((r,i)=>`<tr><td class="n">${r.id||i+1}</td><td>${r.t}</td><td><span class="pst ${r.st}">${L.prevSt[r.st]||r.st}</span></td><td>${r.note||""}</td></tr>`).join("")}else{document.getElementById("prev").remove();document.querySelector('a[href="#prev"]')?.remove()}
+const DC=D.decisions||[];if(DC.length){document.getElementById("decBox").hidden=false;document.getElementById("dec").innerHTML=DC.map(d=>`<li><b>${d.id}</b> ${d.what}${d.cost?` <small>(${d.cost})</small>`:""}</li>`).join("")}
+const AT=D.attachments||[];if(AT.length){document.getElementById("attBox").hidden=false;document.getElementById("att").innerHTML=AT.map(t=>`<li><b>${t.name}</b> <code>${t.path}</code>${t.rows!=null?` <small>· ${fmt(+t.rows)} ${plural(+t.rows,L.rows)}</small>`:""}${t.note?` <small>· ${t.note}</small>`:""}</li>`).join("")}
+if(D.next_audit){const na=document.getElementById("nextAudit");na.hidden=false;na.innerHTML=`<b>${L.nextAudit}:</b> ${D.next_audit}`}
 const cb=document.getElementById("confBar");cb.style.width=conf+"%";cb.className=conf<40?"low":conf<70?"mid":"";
 document.getElementById("confNum").textContent=conf+"%";
 const keys=Object.keys(GL).sort((a,b)=>b.length-a.length);
@@ -1185,9 +1221,9 @@ const rx=new RegExp("(?<![A-Za-zА-Яа-яІіЇїЄєҐґ0-9])("+keys.map(k=>k.
 const wrapTerms=root=>{root.querySelectorAll("p,li,td,dd,h3,.lab,.ttl,.chk>div>span:first-child,.chk small").forEach(el=>{if(el.closest("nav,svg,.chips,#tip,.gloss,summary .tag"))return;const seen=new Set();const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".t,code,svg,button")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const s=n.nodeValue;rx.lastIndex=0;if(!rx.test(s))return;rx.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while(m=rx.exec(s)){const k=m[1];if(seen.has(k))continue;seen.add(k);f.append(s.slice(last,m.index));const b=document.createElement("button");b.className="t";b.type="button";b.dataset.k=k;b.dataset.g=GL[k].g;b.textContent=k;f.append(b);last=m.index+k.length}if(last){f.append(s.slice(last));n.replaceWith(f)}})})};
 wrapTerms(document.body);
 wrapCells();
-document.getElementById("gloss").innerHTML=Object.keys(GL).sort((a,b)=>a.localeCompare(b)).map(k=>`<dt>${esc(k)}</dt><dd>${GL[k].d}</dd>`).join("");
+document.getElementById("gloss").innerHTML=Object.keys(GLM).sort((a,b)=>a.localeCompare(b)).map(k=>`<dt>${esc(k)}</dt><dd>${GL[k].d}</dd>`).join("");
 const tip=document.getElementById("tip");let tipFor=null,y0=0;
-const showTip=b=>{const k=b.dataset.k;tip.innerHTML=`<b>${esc(k)} — ${GL[k].g}</b>${GL[k].d}`;tip.style.display="block";const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=Math.min(Math.max(16,r.left),innerWidth-tw-16),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=y+"px";tipFor=b;y0=scrollY;b.setAttribute("aria-describedby","tip")};
+const showTip=b=>{const k=b.dataset.k;tip.innerHTML=`<b>${GL[k].of||esc(k)} — ${GL[k].g}</b>${GL[k].d}`;tip.style.display="block";const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=Math.min(Math.max(16,r.left),innerWidth-tw-16),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+"px";tip.style.top=y+"px";tipFor=b;y0=scrollY;b.setAttribute("aria-describedby","tip")};
 const hideTip=()=>{tip.style.display="none";if(tipFor)tipFor.removeAttribute("aria-describedby");tipFor=null};
 document.addEventListener("click",e=>{const b=e.target.closest(".t");if(b){e.preventDefault();e.stopPropagation();(tipFor===b&&!matchMedia("(hover:hover) and (pointer:fine)").matches)?hideTip():showTip(b)}else hideTip()});
 document.addEventListener("mouseover",e=>{const b=e.target.closest(".t");if(b&&matchMedia("(hover:hover) and (pointer:fine)").matches)showTip(b)});
