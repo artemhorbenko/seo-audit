@@ -255,7 +255,7 @@ def render_md(audit):
     out += [f"## {t['sources']}", "", f"| {t['sources']} | {t['status']} | {t['note']} |", "|---|---|---|"]
     def snote(s):
         bits = [s.get("note", ""), s.get("period", "") or s.get("date", ""), s.get("via", ""), s.get("url", "")]
-        return " · ".join(b for b in bits if b)
+        return " · ".join(str(b) for b in bits if b)
     out += [f"| {cell(s.get('name'))} | {s.get('status')} | {cell(snote(s))} |" for s in audit.get("sources") or []]
     out.append("")
 

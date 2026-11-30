@@ -12,6 +12,7 @@ are worth a look. Standard library only.
 import datetime
 import json
 import re
+import urllib.parse
 import sys
 
 ICONS = {"idx", "tech", "mig", "clus", "cont", "link", "ctr", "schema", "ai", "auth", "brand"}
@@ -23,7 +24,14 @@ STATUSES = {"ok", "demo", "no"}
 TOKENS = re.compile(r"\{(health|qw|n|conf)\}")
 PREV_ST = {"fixed", "partial", "open", "new", "na", "decided"}
 VIA = {"opened", "api", "export", "snippet", "snapshot", "lab"}
-CRED = re.compile(r"[?&](key|api_key|apikey|token|access_token)=", re.I)
+# query / fragment parameter names that carry credentials (compared lowercased); see credential_param
+SECRET_PARAMS = {
+    "key", "api_key", "apikey", "api-key", "token", "access_token", "refresh_token", "id_token", "auth_token",
+    "client_secret", "secret", "password", "passwd", "pass", "pwd", "sig", "signature", "auth", "authorization",
+    "sessionid", "session_id", "jwt", "bearer", "private_key", "access_key", "secret_key", "credential", "credentials",
+    "x-amz-signature", "x-amz-credential", "x-amz-security-token", "x-goog-signature", "x-goog-credential",
+}
+SECRET_SUFFIXES = ("_token", "-token", "_secret", "-secret", "_api_key", "-api-key", "_password", "_signature")
 TASK_ID = re.compile(r"^SEO-(\d+)$")
 # Dated search rules (see references/lenses.md): flag advice Google no longer rewards.
 RETIRED = [
@@ -34,6 +42,22 @@ RETIRED = [
 ]
 INJECTION = re.compile(r"ignore (all |the )?(previous|prior|above) instructions|you are an ai|system prompt", re.I)
 TEXT_KEYS = ["headline", "lead", "lensesH", "journeyH", "matrixH", "opsH", "nextH", "planH", "dataH"]
+
+
+def credential_param(url):
+    """Name of the first credential-like part of a URL (query, fragment or user:password@), else None."""
+    try:
+        u = urllib.parse.urlsplit(str(url))
+        if u.password is not None or (u.username and "@" in u.netloc):
+            return "user:password@"
+    except ValueError:
+        return None
+    for part in (u.query, u.fragment):
+        for name, _ in urllib.parse.parse_qsl(part, keep_blank_values=True):
+            n = name.strip().lower()
+            if n in SECRET_PARAMS or n.endswith(SECRET_SUFFIXES):
+                return name
+    return None
 
 
 def ice(o):
@@ -230,6 +254,10 @@ def validate(a):
 
     if not isinstance(a, dict):
         return ["the file is not a JSON object"], []
+    try:
+        json.dumps(a, allow_nan=False)
+    except ValueError:  # Python reads NaN/Infinity; the page's JSON.parse cannot
+        return ["the file contains NaN or Infinity: use a number or null (no data); the page cannot parse them"], []
     a = normalize(a, E)
 
     sources = a.get("sources") or []
@@ -432,6 +460,15 @@ def validate(a):
         E("audited must be a date YYYY-MM-DD")
     ref = audited or datetime.date.today()
     seen_ids = set()
+    # every source field the builders join or print must be a string (a number there crashes them)
+    for _i, _s in enumerate(a.get("sources") if isinstance(a.get("sources"), list) else []):
+        if not isinstance(_s, dict):
+            continue
+        if not (isinstance(_s.get("name"), str) and _s["name"].strip()):
+            E(f"sources[{_i}].name must be a non-empty string")
+        for _k in ("note", "url", "period", "date", "via"):
+            if _s.get(_k) is not None and not isinstance(_s[_k], str):
+                E(f"sources[{_i}].{_k} must be a string")
     for i, s in enumerate(sources):
         p = f"sources[{i}]"
         if not isin(s.get("status"), STATUSES):
@@ -443,7 +480,7 @@ def validate(a):
                 E(f"{p}.id '{s['id']}' is used twice")
             else:
                 seen_ids.add(s["id"])
-        if s.get("url") and CRED.search(str(s["url"])):
+        if s.get("url") and credential_param(str(s["url"])):
             E(f"{p}.url carries a credential (key= / token=): remove it, keys stay in environment variables")
         if s.get("via") and not isin(s["via"], VIA):
             E(f"{p}.via must be one of {sorted(VIA)}")

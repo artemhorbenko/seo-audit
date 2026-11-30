@@ -104,7 +104,7 @@ Never deliver a report you have not checked.
 1. **Facts.** Every number in the text, KPIs, leaks, checks, `why`, `targets` and `accept` fields must trace to a source in `sources` or to the owner's answers, and the arithmetic must hold (CTR = clicks / impressions, shares, sums of rows vs rounded totals).
    - `python scripts/claims.py audit.json --out claims.md`; a separate subagent that did not see your reasoning
      marks every line confirmed / rejected / unresolved from the cached sources. Fix what was rejected;
-     `python scripts/claims.py --check claims.md` must exit 0 before you publish. Put the counts in "How this report was made".
+     `python scripts/claims.py --check claims.md audit.json` must exit 0 before you publish. Put the counts in "How this report was made".
    Without subagents, do the pass yourself, line by line.
 2. **Script.** `node --check` on the template's main script if you edited anything beyond the JSON.
 3. **Render**, when Python and a Chromium-based browser are available (`pip install playwright`, `playwright install chromium`): `python scripts/check_report.py report.html --out ./report-check`. It opens the page as desktop (1280px), tablet (820px, touch) and phone (390px, touch) and fails on page or console errors, sideways scroll, empty charts, leaks or checklist, overlapping or overflowing labels, tooltips that do not open on hover or tap or do not close on a second tap, broken phone table cells and filters. It saves screenshots, including dark mode.
